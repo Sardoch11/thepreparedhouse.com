@@ -76,6 +76,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 @media(max-width:820px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.hero,.offer{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.price{animation:rise .5s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.steps{list-style:none;counter-reset:st;padding:0;margin:12px 0 0}
+.steps li{counter-increment:st;position:relative;padding:0 0 14px 48px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;display:grid;place-items:center}
+.steps b{display:block}
+.sheet{background:#fff;color:#1E262D;border:1px solid var(--line);border-radius:4px;padding:26px 28px;box-shadow:0 14px 34px rgb(0 0 0/.14);transform:rotate(-.6deg);font-size:15px}
+.sheet .hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#55606A;border-bottom:2px solid #1E6B45;padding-bottom:8px;margin-bottom:12px}
+.sheet h3{font-family:Archivo,"Arial Narrow",sans-serif;font-size:22px;margin:0 0 8px}
+.sheet ul{padding-left:18px;margin:0 0 10px}.sheet li{margin-bottom:6px}
+.sheet .tag{display:inline-block;background:#D9EFE3;color:#14462D;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}
+@media(max-width:700px){.visit{grid-template-columns:minmax(0,1fr)}.sheet{transform:none}}
 </style>
 </head>
 <body>
@@ -139,17 +150,47 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <li><b>Home safety fixes</b><span>Gas shutoff, water heater strap, secured furniture</span></li>
       <li><b>Sanitation</b><span>Toilets and hygiene without running water</span></li>
       <li><b>Path2Safe</b><span>Meeting places, school pickup, out-of-area contacts</span></li>
-      <li><b>Supplies</b><span>A shopping list, or we bring them at cost + 25%</span></li>
+      <li><b>Supplies (optional)</b><span>A shopping list, or we bring them at cost + 25%</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="band" aria-label="Your visit">
+  <div class="wrap visit">
+    <div>
+      <h2>What happens at your visit</h2>
+      <ol class="steps">
+        <li><b>A walk around your home</b>Your planner looks at where things are stored today and where supplies could go.</li>
+        <li><b>Notes on what you keep</b>What you typically stock, plus any second fridge or freezer, so the plan uses what you already own.</li>
+        <li><b>Your routines</b>Work, school and pickup times, so the plan fits the days your family is apart.</li>
+        <li><b>Your biggest concerns</b>Outages, quakes, smoke or anything else that worries you leads the plan.</li>
+        <li><b>Your written plan</b>A 14-day plan for your home, a reunification plan and a shopping list. Buying supplies from us is optional.</li>
+      </ol>
+      <p class="fine"><b>Renting?</b> Renters can't make most changes to a home, so your plan works around them and includes a secondary storage location, such as a storage unit or a relative's garage, for supplies that don't fit.</p>
+    </div>
+    <figure style="margin:0">
+      <div class="sheet" role="img" aria-label="Excerpt from a sample household plan: water and food">
+        <div class="hd"><span>Household Plan · Alvarez family, Milwaukie</span><span>Sample excerpt</span></div>
+        <h3>Water and food</h3>
+        <span class="tag">Gap found: about 67 gallons of water</span>
+        <ul style="margin-top:10px">
+          <li><b>Water target: 70 gallons.</b> 14 gallons per person for two weeks, for four people and the dog. You have about 3.</li>
+          <li><b>Where it goes:</b> ten 7-gallon containers under the stairs, where they won't freeze. Rotate every six months.</li>
+          <li><b>Garage freezer:</b> fill the empty half with frozen water jugs. A full freezer keeps food safe about 48 hours instead of 24.</li>
+          <li><b>Food:</b> your pantry covers about 5 days. Add 9 days of meals the kids already eat. Eat from the fridge first, the freezer second, the pantry last.</li>
+        </ul>
+      </div>
+      <figcaption class="fine">Excerpt from a sample plan for a fictional family. Water and freezer figures follow Portland Water Bureau and CDC guidance.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="band" aria-label="Reserve">
   <div class="wrap offer">
     <div>
-      <h2>15 founding-family visits this winter</h2>
-      <p>We're opening a small pilot for Portland-area families: Multnomah, Washington and Clackamas counties, plus Clark County.</p>
-      <p>One visit covers the whole home. You keep the written plan and the supply list, with a yearly refresh option.</p>
+      <h2>Founding families: visits begin once 50 sign up</h2>
+      <p>We're opening founding-family visits for Portland-area families: Multnomah, Washington and Clackamas counties, plus Clark County.</p>
+      <p>Holding a spot costs nothing today. When 50 families have signed up, we schedule visits in the order spots were held.</p>
       <p class="fine">Pilot test version. Practice your plan; don't rely on any single tool in an emergency. Follow official alerts first.</p>
     </div>
     <div>
@@ -161,6 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
           <li>Home walk-through with a planner</li>
           <li>Written 14-day plan for your household</li>
           <li>Path2Safe family reunification plan</li>
+          <li>Shopping list included; buying supplies is optional</li>
         </ul>
         <button class="go" id="reserveBtn" type="button">Reserve my visit with a $50 refundable deposit</button>
         <button class="no" id="declineBtn" type="button">Not for me at this price</button>
