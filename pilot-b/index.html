@@ -246,6 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
       <div class="done" id="done" role="status">
         <h2 id="doneH">You're on the list.</h2>
         <p id="doneP">We'll email you when pilot dates open. Nothing has been charged.</p>
+        <div id="count" hidden style="margin-top:14px"><p style="font-weight:700;margin-bottom:6px">You're founding family #<span id="countN"></span> of 50.</p><div style="height:10px;background:#fff;border-radius:6px;overflow:hidden" aria-hidden="true"><div id="countBar" style="height:100%;width:0;background:#1E6B45"></div></div><p class="fine" style="margin-top:6px">Visits begin once 50 families hold a spot.</p></div>
       </div>
     </div>
   </div>
@@ -261,8 +262,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <script>
 {
-const PRICE=750, PAGE="pilot-b";
+const PRICE=750, PAGE="pilot-b", COUNTER="";
 const FORM={"action": "https://docs.google.com/forms/d/e/1FAIpQLSeyPWYDd6tcWQHtN3T6upk48hC5pLI57e0sVftPWIb1IEcvrA/formResponse", "entries": {"price": "215887904", "page": "30578896", "outcome": "1513101991", "name": "1733723343", "email": "2134516158", "zip": "1935845558", "kids": "1492353190", "consent": "496404178", "reason": "60425530", "fair": "327040643", "visitor": "148385982", "source": "940351596"}};
+const COUNTER_URL=COUNTER;
+let held=null;
+if(COUNTER_URL){fetch(COUNTER_URL).then(r=>r.json()).then(d=>{if(typeof d.held==="number")held=d.held}).catch(()=>{});}
 const $=id=>document.getElementById(id);
 const fmt=p=>"$"+p.toLocaleString("en-US");
 const S={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -293,6 +297,7 @@ $("reserveForm").addEventListener("submit",e=>{
   $("reserveForm").classList.remove("on");$("priceCard").style.display="none";
   $("doneH").textContent="You're on the list, "+name+".";
   $("doneP").textContent="Your pilot visit is held at "+fmt(PRICE)+". We'll email you when dates open, with the link for the $50 refundable deposit. Nothing has been charged.";
+  if(held!==null){const n=held+1;$("count").hidden=false;$("countN").textContent=n;$("countBar").style.width=Math.min(100,100*n/50)+"%";}
   $("done").classList.add("on");
 });
 $("declineForm").addEventListener("submit",e=>{

@@ -40,3 +40,23 @@ function createPriceTestForm() {
   });
   Logger.log('PT_RESULT ' + JSON.stringify({ formId: form.getId(), action: form.getPublishedUrl().replace(/viewform.*$/, 'formResponse'), edit: form.getEditUrl(), entries: entries }));
 }
+
+/* ===== Founding-family counter (2026-12-01) =====
+   Deployed as a web app (execute as me, anyone can access). Returns only a
+   count of held spots (no names or emails): unique emails with Outcome
+   "Held spot", excluding test rows. The pilot pages show it after a hold. */
+function doGet(e) {
+  var sh = SpreadsheetApp.openById(PT_SHEET_ID).getSheetByName('Form Responses 5');
+  var v = sh ? sh.getDataRange().getValues() : [[]];
+  var h = v[0], iO = h.indexOf('Outcome'), iN = h.indexOf('First name'), iE = h.indexOf('Email'), iS = h.indexOf('Source');
+  var seen = {}, n = 0;
+  for (var r = 1; r < v.length; r++) {
+    var row = v[r];
+    if (row[iO] !== 'Held spot') continue;
+    if (/TEST SUBMISSION/i.test(String(row[iN])) || String(row[iS]) === 'claude-test') continue;
+    var k = String(row[iE]).trim().toLowerCase();
+    if (!k || seen[k]) continue;
+    seen[k] = 1; n++;
+  }
+  return ContentService.createTextOutput(JSON.stringify({ held: n, goal: 50 })).setMimeType(ContentService.MimeType.JSON);
+}
