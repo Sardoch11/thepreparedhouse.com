@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Prepared House · Pilot visits</title>
+<script>
+(function(){
+  var pages=["/pilot-a/","/pilot-b/","/pilot-c/"],k="ph-pilot-page",p=null;
+  try{p=localStorage.getItem(k)}catch(e){}
+  if(pages.indexOf(p)<0){p=pages[Math.floor(Math.random()*pages.length)];try{localStorage.setItem(k,p)}catch(e){}}
+  location.replace(p+location.search);
+})();
+</script>
+</head><body style="font-family:system-ui,sans-serif;padding:24px">
+<p>Loading… If nothing happens, <a href="/pilot-b/">continue here</a>.</p>
+</body></html>
